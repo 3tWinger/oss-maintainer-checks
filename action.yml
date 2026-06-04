@@ -1,0 +1,33 @@
+name: oss-maintainer-checks
+description: Automated PR hygiene and release readiness checks for open-source maintainers.
+author: Open Source Maintainers
+branding:
+  icon: shield
+  color: blue
+inputs:
+  require-conventional-title:
+    description: Require pull request titles to follow Conventional Commits.
+    required: false
+    default: "true"
+  min-description-length:
+    description: Minimum pull request body length before the description check fails.
+    required: false
+    default: "30"
+  require-changelog:
+    description: Fail when changelog-relevant changes do not update the changelog file.
+    required: false
+    default: "false"
+  changelog-path:
+    description: Path to the changelog file that should be updated when relevant changes land.
+    required: false
+    default: "CHANGELOG.md"
+  fail-on-warnings:
+    description: Treat warnings as a failing result.
+    required: false
+    default: "false"
+  ignored-paths:
+    description: Optional comma-separated glob patterns to exclude from checks.
+    required: false
+runs:
+  using: node20
+  main: dist/index.js
